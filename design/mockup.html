@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarSight · Desktop study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 35%,#214244,transparent 54%),radial-gradient(ellipse at 91% 70%,#292a48,transparent 48%),#101318;color:#edf1f4;font:16px/1.5 system-ui,sans-serif;min-height:100vh;padding:24px;--a:#92dcc8;--m:#b2c2ca;--line:1px solid #ffffff1c}
+button{font:inherit;font-size:.91rem;font-weight:550;cursor:pointer;border:var(--line);background:#ffffff0b;color:inherit;border-radius:13px;padding:0 17px;min-height:44px;transition:background .16s}
+button:hover{background:#ffffff1e}button:focus-visible{outline:3px solid #f1c481;outline-offset:3px}
+nav,.row,.brand,.links div,footer{display:flex;align-items:center;gap:12px}
+nav{justify-content:center;margin:0 auto 24px;gap:4px;padding:5px;width:fit-content;border:var(--line);border-radius:18px;background:#10131899}
+nav button,.plain{border:none;background:none;color:var(--m)}
+nav [aria-pressed=true],.selected{background:#92dcc81b;color:var(--a)}
+.glass,article{background:#1b2129d9;border:var(--line);border-radius:20px;box-shadow:inset 0 1px #ffffff0c,0 16px 40px #05090d2e;backdrop-filter:blur(24px) saturate(115%)}
+main{position:relative;max-width:1080px;margin:auto;overflow:hidden;border-radius:28px!important}
+#home{display:grid;grid-template-columns:220px 1fr;background:linear-gradient(115deg,#131b21bf,#151b24bd)}
+aside{display:flex;flex-direction:column;background:#10161e73;padding:32px 14px 22px;border-right:var(--line)}
+.brand{font-weight:650;font-size:1.35rem;letter-spacing:-.6px;padding-left:12px;margin-bottom:42px}
+svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand svg.icon{width:34px;height:34px;color:var(--a)}
+.links div{padding:13px 12px;border-radius:12px;font-size:.94rem;margin-bottom:4px}
+aside .links:last-child{margin-top:auto;color:var(--m)}.urgent{color:#f1c481}
+section{padding:32px;min-width:0}.spread{justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:1.9rem;letter-spacing:-1px}h2{font-size:1.08rem;font-weight:600}
+p,small,footer{color:var(--m);font-size:.9rem}.status{font-size:.88rem;color:var(--a)}
+.grid{display:grid;grid-template-columns:1.68fr 1fr;gap:16px;margin:24px 0 16px}
+article{padding:22px;position:relative;overflow:hidden;background:#ffffff09}
+.hero{background:linear-gradient(120deg,#1c3b3c,#233144);isolation:isolate}
+.scene{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.time{font-size:clamp(3rem,6vw,4.4rem);font-weight:530;font-variant-numeric:tabular-nums;line-height:1.25;letter-spacing:-3px;margin:12px 0 0}
+.hero p{color:#c7dbdc}.hero .row:last-child{margin-top:38px}
+.primary,.primary:hover{color:#102d29;background:var(--a);border-color:transparent}.primary:hover{background:#afe9da}
+.ring{border-radius:50%;background:conic-gradient(var(--a) 86%,#ffffff16 0);width:138px;aspect-ratio:1;margin:16px auto;padding:9px}
+.ring div{background:#202931;border-radius:50%;height:100%;display:grid;place-content:center;text-align:center}
+strong{font-size:2.3rem;line-height:1.2;letter-spacing:-1px;font-weight:550}
+.center{text-align:center}.mint{color:var(--a)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+.metrics div{padding-left:20px;border-left:var(--line)}.metrics div:first-child{border:none;padding:0}
+b{font-weight:600}.metrics b{display:block;font-size:1.45rem;margin-top:5px}
+.check{background:linear-gradient(105deg,#92dcc812,#ffffff06)}.check p{margin-top:5px}
+footer{margin-top:18px;font-size:.84rem}
+#layer{position:absolute;inset:0;background:#16191ee8;backdrop-filter:blur(14px);display:grid;place-items:center;padding:20px}
+#rest{max-width:570px;padding:38px;background:linear-gradient(150deg,#303936,#22252c)}
+#rest h1{margin:18px 0 8px}#rest p{font-size:1.05rem}#rest .row{justify-content:center;flex-wrap:wrap}
+.track{height:5px;background:#ffffff16;border-radius:9px;overflow:hidden;margin:18px 0 26px}.track div{background:var(--a);width:35%;height:100%}
+#toast{position:absolute;top:20px;right:20px;width:min(370px,calc(100% - 40px));padding:18px;background:#1b292cf7;box-shadow:0 18px 60px #080f18a8}
+#toast .row{gap:7px;margin-top:14px}#toast button{padding:0 12px}#toast .track{margin:14px 0 0;height:3px}
+[hidden]{display:none!important}
+@media(max-width:920px){#home{grid-template-columns:1fr}aside{display:none}section{padding:22px}}
+@media(max-width:680px){body{padding:8px}.grid{grid-template-columns:1fr}nav button{padding:0 9px}.metrics div{padding-left:8px}.metrics b{font-size:1.1rem}.row{flex-wrap:wrap}#layer{align-items:start}#rest{padding:18px}section{padding:14px}article{padding:16px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(prefers-reduced-transparency:reduce){.glass,article,#layer,#home{background:#1b2129;backdrop-filter:none}}
+</style>
+<nav aria-label="Preview surface"><button data-view="today" aria-pressed="true">Today</button><button data-view="rest">Break overlay</button><button data-view="toast">Pre-break toast</button></nav>
+<main class="glass">
+<div id="home">
+<aside><div class="brand"><i data-icon="eye"></i>FarSight</div>
+<div class="links"><div class="selected"><i data-icon="home"></i>Today</div><div><i data-icon="eye"></i>Exercises</div><div><i data-icon="cal"></i>Schedule &amp; Focus</div><div><i data-icon="bars"></i>Insights</div></div>
+<div class="links"><div><i data-icon="gear"></i>Settings</div><div><i data-icon="help"></i>Help / Tutorial</div><div class="urgent"><i data-icon="plus"></i>Eye emergency?</div></div></aside>
+<section><div class="row spread"><div><p>Wednesday, December 23</p><h1>Today</h1></div><div class="row"><span class="status">● &nbsp; Running</span><button id="pause">Ⅱ &nbsp; Pause</button></div></div>
+<div class="grid"><article class="hero">
+<svg class="scene" viewBox="0 0 500 300" preserveAspectRatio="none" aria-hidden="true">
+<defs><radialGradient id="sky"><stop stop-color="#90dec6" stop-opacity=".35"/><stop offset="1" stop-color="#90dec6" stop-opacity="0"/></radialGradient><linearGradient id="veil"><stop stop-color="#193539"/><stop offset="1" stop-color="#193539" stop-opacity="0"/></linearGradient></defs>
+<circle cx="390" cy="104" r="180" fill="url(#sky)"/><circle cx="390" cy="104" r="38" fill="#a7ddcd" opacity=".72"/>
+<path fill="#527d79" d="M0 211L200 136 240 154 311 99 404 164 474 118 500 137V300H0Z"/>
+<path fill="#345b60" d="M0 220L188 151 291 190 366 145 413 161 500 114V300H0Z"/>
+<path fill="#24434d" d="M0 251Q220 131 332 201T500 168V300H0Z"/>
+<path fill="#192f3c" d="M0 264Q179 198 297 233T500 205V300H0Z"/>
+<rect width="500" height="300" fill="url(#veil)"/></svg>
+<h2>Next eye break</h2><div class="time" id="count">12:40</div><p>20 seconds to look away</p><p>Long rest in <span id="long">32:40</span></p>
+<div class="row"><button class="primary" data-view="rest">▷ &nbsp; Start break</button><button data-view="blink">Blink set</button></div></article>
+<article class="center"><h2>Eye Habit Score</h2><div class="ring"><div><strong>86</strong><small>out of 100</small></div></div><b class="mint">Great · 4-day streak</b><p>7-day average &nbsp; 81</p></article></div>
+<article class="metrics"><div><small>Active time</small><b>5h 27m</b></div><div><small>Breaks taken</small><b>15 of 16</b></div><div><small>Natural breaks</small><b>3</b></div></article>
+<article class="row spread check"><div><h2>Desk check</h2><p id="tip">Is your screen about an arm’s length away?</p></div><button id="check">Check setup &nbsp; →</button></article>
+<footer><i data-icon="help"></i>Your score reflects your habits. It doesn’t measure your eyesight.</footer></section></div>
+<div id="layer" hidden><article class="glass center" id="rest"><span class="mint" id="kind">Eye break &nbsp; · &nbsp; Balanced</span><h1 id="title">Look into the distance</h1><p id="cue">Find something 6 m (20 ft) away.<br>Blink gently five times.</p><div class="time" id="left">00:13</div><div class="track"><div></div></div><div class="row"><button data-view="today" id="delay">Snooze 2 min</button><button data-view="today" id="skip">Skip</button></div><br><div class="row"><button class="plain" data-view="today">Emergency exit</button><span class="urgent">Eye emergency?</span></div></article></div>
+<div class="glass" id="toast" hidden><h2>Eye break in 10s</h2><p>20 seconds to look away</p><div class="row"><button class="primary" data-view="rest">Start now</button><button data-view="today">Snooze 2 min</button><button class="plain" data-view="today">Skip</button></div><div class="track"><div></div></div></div>
+</main>
+<script>
+const paths={eye:'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',home:'M3 10L12 3 21 10V21H15V14H9V21H3Z',cal:'M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7',bars:'M4 20V13M11 20V4M18 20V9',gear:'M3 7H9M14 7H21M3 17H13M18 17H21M9 5H14V9H9ZM13 15H18V19H13Z',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3L12 14M12 17v.1',plus:'M3 3H21V21H3ZM7 12H17M12 7V17'};
+document.querySelectorAll('i').forEach(el=>el.outerHTML='<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+paths[el.dataset.icon]+'"/></svg>');
+const by=id=>document.getElementById(id);
+function show(view){
+const blink=view==='blink',rest=view==='rest'||blink,toast=view==='toast';
+by('layer').hidden=!rest;by('home').inert=rest;by('toast').hidden=!toast;
+by('count').textContent=toast?'00:10':'12:40';by('long').textContent=toast?'20:10':'32:40';
+by('kind').textContent=blink?'Blink set · Cycle 6 of 15':'Eye break · Balanced';
+by('title').textContent=blink?'Close your eyes gently':'Look into the distance';
+by('cue').textContent=blink?'Hold for two seconds, then open and relax.':'Find something 6 m (20 ft) away. Blink gently five times.';
+by('left').textContent=blink?'01:20':'00:13';by('delay').hidden=blink;by('skip').textContent=blink?'Stop':'Skip';
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===(blink?'rest':view))));
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>show(b.dataset.view));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')show('today')});
+by('pause').onclick=()=>{const active=by('pause').textContent!=='Resume';by('pause').textContent=active?'Resume':'Ⅱ  Pause';document.querySelector('.status').textContent=active?'Paused · 30 min':'●  Running'};
+const cues=['Is your screen about an arm’s length away?','Is the top of the screen at or below eye level?','Can you read without leaning in?'];let n=0;
+by('check').onclick=()=>{n=(n+1)%3;by('tip').textContent=cues[n];by('check').textContent=n?'Next →':'Check setup →'};
+show(location.hash.slice(1)||'today');
+</script></html>

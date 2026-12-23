@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
+  <title>FarSight · Break</title>
+  <link rel="stylesheet" href="css/glass.css">
+  <style>html, body { background: transparent !important; }</style>
+</head>
+<body class="transparent-window">
+  <div class="overlay-backdrop" id="overlay-backdrop" hidden>
+    <article class="overlay-card" id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+      <span class="badge badge-good" id="ov-kind">Eye break · Balanced</span>
+      <h1 id="ov-title" style="margin-top:14px;">Look into the distance</h1>
+      <p id="ov-detail" style="margin-top:6px;">Find something 6 m (20 ft) away. Blink gently five times.</p>
+      <p id="ov-cycle" class="badge" style="margin-top:10px;" hidden>Cycle 1 of 15</p>
+      <div class="timer-big" id="ov-time">00:20</div>
+      <div class="progress-track"><div class="progress-fill" id="ov-progress" style="width:0%;"></div></div>
+      <div class="row wrap" style="justify-content:center;">
+        <button type="button" id="ov-snooze">Snooze 2 min</button>
+        <button type="button" id="ov-skip">Skip</button>
+        <button type="button" class="btn-danger hold-btn" id="ov-emergency-hold" hidden>
+          <svg class="hold-ring" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity="0.25" stroke-width="3"/>
+            <circle id="hold-progress" cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="56.55" stroke-dashoffset="56.55" stroke-linecap="round"/>
+          </svg>
+          <span id="hold-label">Hold 3s · Emergency exit</span>
+        </button>
+      </div>
+      <div class="row" style="justify-content:center;margin-top:12px;">
+        <button type="button" class="btn-plain" id="ov-eye-emergency" style="color:var(--attention);">Eye emergency?</button>
+      </div>
+    </article>
+  </div>
+
+  <script src="js/mock-tauri.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/overlay.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "$comment": "Example only. Convergence insufficiency with clinician-prescribed pencil push-ups. Dose comes from the clinician, not the app.",
+  "onboarded": true,
+  "profile": "protect",
+  "enabledExercises": [
+    "gaze",
+    "blink",
+    "pencil"
+  ],
+  "pencilAcknowledged": true,
+  "symptomPrompt": true,
+  "examDue": "2027-02-01"
+}

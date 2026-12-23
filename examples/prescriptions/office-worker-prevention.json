@@ -1,0 +1,37 @@
+{
+  "$comment": "Example only. Healthy eyes, long office days, daily stand-up 09:30-09:45 and lunch 13:00-13:45 as quiet times.",
+  "onboarded": true,
+  "profile": "prevent",
+  "mode": "balanced",
+  "plans": [
+    {
+      "id": "standup",
+      "name": "Stand-up",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "09:30",
+      "end": "09:45",
+      "enabled": true
+    },
+    {
+      "id": "lunch",
+      "name": "Lunch",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "13:00",
+      "end": "13:45",
+      "enabled": true
+    }
+  ],
+  "autostart": true
+}

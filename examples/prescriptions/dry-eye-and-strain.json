@@ -1,0 +1,16 @@
+{
+  "$comment": "Example only. Dry eye + digital eye strain: 20-20-20, blink exercises 3x/day, warm compress nightly, review in 3 months.",
+  "onboarded": true,
+  "profile": "protect",
+  "mode": "balanced",
+  "microIntervalSec": 1200,
+  "microDurationSec": 20,
+  "enabledExercises": [
+    "gaze",
+    "blink",
+    "compress"
+  ],
+  "symptomPrompt": true,
+  "examDue": "2027-03-20",
+  "autostart": true
+}

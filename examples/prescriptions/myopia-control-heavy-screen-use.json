@@ -1,0 +1,20 @@
+{
+  "$comment": "Example only. Progressing myopia / blurry distance vision, heavy near work: frequent distance breaks, 5 min every hour, strict compliance, screens off 1 h before 22:30 bedtime, follow-up in 6 months.",
+  "onboarded": true,
+  "profile": "protect",
+  "mode": "strict",
+  "microIntervalSec": 1200,
+  "microDurationSec": 30,
+  "longIntervalSec": 3600,
+  "longDurationSec": 300,
+  "extendAlternate": true,
+  "enabledExercises": [
+    "gaze",
+    "blink"
+  ],
+  "bedtime": "22:30",
+  "windDown": true,
+  "symptomPrompt": true,
+  "examDue": "2027-06-20",
+  "autostart": true
+}

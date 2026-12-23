@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/farsight/farsight/docs/settings.schema.json",
+  "title": "FarSight settings patch",
+  "description": "Any subset of FarSight settings. Apply with: farsight --import-settings <file>. Keys not given keep their current values. Extra keys such as $comment are ignored. See docs/AI_CUSTOMIZE.md.",
+  "type": "object",
+  "properties": {
+    "$comment": {
+      "type": "string",
+      "description": "Free text: where these values came from (e.g. the prescription). Ignored by the app."
+    },
+    "onboarded": {
+      "type": "boolean",
+      "description": "true skips first-run setup."
+    },
+    "profile": {
+      "enum": [
+        "prevent",
+        "protect"
+      ],
+      "description": "protect = symptoms or diagnosis: daily symptom check-in, exam reminders, worsening warning."
+    },
+    "mode": {
+      "enum": [
+        "gentle",
+        "balanced",
+        "strict"
+      ],
+      "description": "How breaks are presented. strict = no snooze/skip, 3 s hold emergency exit."
+    },
+    "microIntervalSec": {
+      "type": "integer",
+      "minimum": 900,
+      "maximum": 1800,
+      "description": "Active seconds between short eye breaks (15-30 min)."
+    },
+    "microDurationSec": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 30,
+      "description": "Seconds per short eye break."
+    },
+    "longIntervalSec": {
+      "type": "integer",
+      "minimum": 3600,
+      "maximum": 5400,
+      "description": "Active seconds between long rests (60-90 min)."
+    },
+    "longDurationSec": {
+      "type": "integer",
+      "minimum": 120,
+      "maximum": 300,
+      "description": "Seconds per long rest (2-5 min)."
+    },
+    "extendAlternate": {
+      "type": "boolean",
+      "description": "Every second long rest lasts 15 minutes."
+    },
+    "warningSec": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 30,
+      "description": "Heads-up seconds before a break."
+    },
+    "graceSec": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 120,
+      "description": "Max seconds to wait for a typing pause before a break."
+    },
+    "creditIdle": {
+      "type": "boolean",
+      "description": "Time away from keyboard/mouse counts as a natural break."
+    },
+    "pauseFullscreen": {
+      "type": "boolean",
+      "description": "Pause during fullscreen apps / presentations."
+    },
+    "pauseMic": {
+      "type": "boolean",
+      "description": "Pause while the microphone is in use."
+    },
+    "pauseCamera": {
+      "type": "boolean",
+      "description": "Pause while the camera is in use."
+    },
+    "plans": {
+      "type": "array",
+      "description": "Scheduled quiet times.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "weekdays",
+          "start",
+          "end",
+          "enabled"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "weekdays": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            },
+            "description": "ISO weekdays, 1 = Monday."
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+            "description": "Earlier than start = runs past midnight. Must differ from start."
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "enabledExercises": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "gaze",
+          "blink",
+          "nearFar",
+          "palms",
+          "circles",
+          "eight",
+          "compress",
+          "pencil"
+        ]
+      },
+      "description": "pencil requires pencilAcknowledged = true and should only be enabled when prescribed."
+    },
+    "pencilAcknowledged": {
+      "type": "boolean",
+      "description": "Set true only when a clinician prescribed pencil push-ups."
+    },
+    "evening": {
+      "type": "string",
+      "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "description": "Evening lighting reminders start time."
+    },
+    "bedtime": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Wind-down notices 2 h and 1 h before; null disables."
+    },
+    "windDown": {
+      "type": "boolean"
+    },
+    "symptomPrompt": {
+      "type": "boolean",
+      "description": "Daily symptom check-in."
+    },
+    "examDue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Date the eye-exam card appears (follow-up date)."
+    },
+    "sound": {
+      "type": "boolean"
+    },
+    "autostart": {
+      "type": "boolean",
+      "description": "Start at login."
+    },
+    "theme": {
+      "enum": [
+        "dark",
+        "light",
+        "system"
+      ]
+    },
+    "highContrast": {
+      "type": "boolean"
+    },
+    "reduceTransparency": {
+      "type": "boolean"
+    },
+    "textPercent": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 200
+    }
+  },
+  "additionalProperties": true
+}

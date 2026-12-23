@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "break-windows",
+  "description": "Toast and overlays: events and read-only core defaults, no window control",
+  "windows": ["toast", "overlay-*"],
+  "permissions": ["core:default", "core:event:default"]
+}

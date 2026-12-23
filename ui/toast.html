@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
+  <title>FarSight · Pre-break</title>
+  <link rel="stylesheet" href="css/glass.css">
+  <style>html, body { background: transparent !important; }</style>
+</head>
+<body class="transparent-window">
+  <div class="toast-shell">
+    <article class="toast-card" id="toast-card" role="status" hidden>
+      <div class="row spread" style="align-items:flex-start;">
+        <div>
+          <h2 id="ts-title">Eye break in 10s</h2>
+          <p id="ts-sub">20s to rest your eyes</p>
+        </div>
+        <button type="button" class="btn-plain toast-close" id="ts-close" aria-label="Dismiss">×</button>
+      </div>
+      <div class="row wrap" style="gap:6px;">
+        <button type="button" class="btn-primary" id="ts-start" style="min-height:36px;padding:0 12px;">Start now</button>
+        <button type="button" id="ts-snooze" style="min-height:36px;padding:0 10px;">Snooze</button>
+        <button type="button" class="btn-plain" id="ts-skip" style="min-height:36px;padding:0 10px;">Skip</button>
+      </div>
+      <div class="progress-track" style="margin:6px 0 0;height:3px;">
+        <div class="progress-fill" id="ts-progress" style="width:0%;"></div>
+      </div>
+    </article>
+  </div>
+
+  <script src="js/mock-tauri.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/toast.js"></script>
+</body>
+</html>

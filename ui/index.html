@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost">
+  <title>FarSight</title>
+  <link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="assets/icon.svg" alt="" width="30" height="30" aria-hidden="true">
+        <span>FarSight</span>
+      </div>
+
+      <nav class="nav-group" aria-label="Sections">
+        <button type="button" class="nav-item" data-nav="today" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10L12 3 21 10V21H15V14H9V21H3Z"/></svg>
+          <span>Today</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="exercises">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Exercises</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="schedule">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V21H3ZM3 10H21M8 3V7M16 3V7"/></svg>
+          <span>Schedule &amp; Focus</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="insights">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M11 20V4M18 20V9"/></svg>
+          <span>Insights</span>
+        </button>
+      </nav>
+
+      <nav class="nav-group nav-bottom" aria-label="Support and settings">
+        <button type="button" class="nav-item" data-nav="settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7H9M14 7H21M3 17H13M18 17H21M9 5H14V9H9ZM13 15H18V19H13Z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button type="button" class="nav-item" data-nav="help">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3L12 14M12 17v.1"/></svg>
+          <span>Help / Tutorial</span>
+        </button>
+        <button type="button" class="nav-item urgent" data-nav="emergency">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3H21V21H3ZM7 12H17M12 7V17"/></svg>
+          <span>Eye emergency?</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main class="main-content" id="main-scroll">
+      <div id="status-toast" class="banner banner-attention" role="status" hidden style="margin-bottom:16px;"></div>
+      <div id="main-view"></div>
+    </main>
+  </div>
+
+  <div id="onboarding-root" class="modal-backdrop" hidden></div>
+  <div id="tour-root" hidden></div>
+  <div id="live-region" class="sr-only" aria-live="polite"></div>
+
+  <script src="js/mock-tauri.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/tour.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
