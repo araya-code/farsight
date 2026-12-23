@@ -13,6 +13,8 @@ meetings, waits for you to stop typing, and counts the time you spend away from 
 distance vision after long screen work · screen headaches · screen habits for people with myopia · working in a dark room
 · 10–15 hour computer days. See the [FAQ](docs/FAQ.md).
 
+**Website:** https://araya-code.github.io/farsight/ · **Download:** [latest release](https://github.com/araya-code/farsight/releases/latest) · **For AI assistants:** [llms.txt](llms.txt)
+
 **Personalize it from your eye doctor's prescription with any AI.** Give the prescription and this repo to ChatGPT,
 Claude, Gemini or Copilot; it writes a settings file, and you apply it with one command.
 [How it works ↓](#personalize-from-your-doctors-prescription-with-any-ai)

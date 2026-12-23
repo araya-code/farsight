@@ -1,0 +1,19 @@
+{
+  "repo": "araya-code/farsight",
+  "name": "FarSight",
+  "title": "FarSight: free eye-break app for digital eye strain, dry eyes and blurry vision from screens",
+  "description": "Free open-source eye-break app for Windows, macOS and Linux. 20-20-20 breaks that pause during meetings and fullscreen apps, blink and focus exercises, an Eye Habit Score, and settings you can personalize from your eye doctor's prescription with any AI.",
+  "keywords": ["eye strain app", "digital eye strain", "computer vision syndrome", "20-20-20 rule app", "eye break reminder", "dry eyes from screen", "blurry vision after computer", "screen time eye care", "myopia habits", "Stretchly alternative", "Workrave alternative", "EyeLeo alternative", "LookAway alternative", "open source"],
+  "category": "HealthApplication",
+  "os": "Windows, macOS, Linux",
+  "license": "MIT",
+  "licenseUrl": "https://opensource.org/licenses/MIT",
+  "version": "0.1.0",
+  "downloadUrl": "https://github.com/araya-code/farsight/releases/latest",
+  "pages": [
+    { "src": "docs/FAQ.md", "out": "faq.html", "title": "FAQ: screen time and eye problems", "nav": "FAQ" },
+    { "src": "docs/AI_CUSTOMIZE.md", "out": "ai-customize.html", "title": "Customize from a doctor's prescription with AI", "nav": "Prescription + AI" },
+    { "src": "PRESCRIPTION_TEMPLATE.md", "out": "prescription-template.html", "title": "Prescription template", "nav": "Template" }
+  ],
+  "fullText": ["AGENTS.md", "docs/settings.schema.json", "docs/DESIGN.md"]
+}
