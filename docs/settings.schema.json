@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/farsight/farsight/docs/settings.schema.json",
+  "$id": "https://raw.githubusercontent.com/araya-code/farsight/main/docs/settings.schema.json",
   "title": "FarSight settings patch",
   "description": "Any subset of FarSight settings. Apply with: farsight --import-settings <file>. Keys not given keep their current values. Extra keys such as $comment are ignored. See docs/AI_CUSTOMIZE.md.",
   "type": "object",

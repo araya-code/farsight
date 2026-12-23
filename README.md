@@ -55,7 +55,7 @@ You choose on first launch, and you can switch any time without losing history.
 
 ## Install
 
-Download the installer for your system from the project's GitHub Actions artifacts or Releases
+Download the installer for your system from [Releases](https://github.com/araya-code/farsight/releases) or the GitHub Actions artifacts
 (`.msi`/`.exe` for Windows, `.dmg` for macOS, `.deb`/`.AppImage`/`.rpm` for Linux), or build it yourself (below).
 
 Linux notes: the tray icon needs an AppIndicator host (GNOME users: the "AppIndicator and KStatusNotifierItem Support"
